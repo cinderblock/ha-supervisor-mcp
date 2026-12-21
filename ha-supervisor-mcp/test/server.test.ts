@@ -185,7 +185,8 @@ describe('tools', () => {
     expect(await readFile(file, 'utf8')).toBe('layer4 {}\n');
 
     const r = await call(client, 'read_file', { path: file });
-    expect(r.json.content).toBe('layer4 {}\n');
+    expect(r.json.file_content).toBe('layer4 {}\n');
+    expect(r.json).not.toHaveProperty('content'); // ChatGPT would show the result as {}
     expect(r.json.sha256).toBe(w.json.sha256);
 
     const l = await call(client, 'list_dir', { path: root, recursive: true });
@@ -271,7 +272,8 @@ describe('tools', () => {
     expect(supervisorCalls.some(c => c.method === 'POST' && c.path === '/addons/caddy/restart')).toBe(true);
 
     const r = await call(client, 'addon_read_file', { slug: 'caddy', path: 'sites.d/a.caddy' });
-    expect(r.json.content).toBe('a {}\n');
+    expect(r.json.file_content).toBe('a {}\n');
+    expect(r.json).not.toHaveProperty('content');
     const l = await call(client, 'addon_list_files', { slug: 'caddy' });
     expect(l.json.entries.map((e: { name: string }) => e.name)).toContain('sites.d/a.caddy');
 

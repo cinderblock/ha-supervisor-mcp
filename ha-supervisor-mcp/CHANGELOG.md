@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- **Breaking:** `read_file` and `addon_read_file` return the file in
+  `file_content` instead of `content`. ChatGPT shows any tool result whose JSON
+  has a top-level `content` key as `{}`, so file reads came back empty there
+  (#1). `write_file` and `addon_write_file` still take `content`.
+
 ## 0.2.3
 
 - Stops and restarts take about a second instead of ten, and a call in flight

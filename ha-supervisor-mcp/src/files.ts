@@ -35,7 +35,8 @@ export async function readFileAt(
     returned_bytes: slice.length,
     truncated: opts.offset + slice.length < buf.length,
     encoding: opts.encoding,
-    content: Buffer.from(slice).toString(opts.encoding),
+    // Not `content`: ChatGPT shows a JSON result with that top-level key as `{}`.
+    file_content: Buffer.from(slice).toString(opts.encoding),
   };
 }
 

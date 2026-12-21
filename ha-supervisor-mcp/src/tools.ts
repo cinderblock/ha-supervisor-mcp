@@ -57,7 +57,7 @@ export function registerTools(server: McpServer, config: Config): void {
     {
       description:
         `Read any file under ${rootsList}. For an add-on's own config, addon_read_file is simpler. ` +
-        'Returns content plus size, sha256 (of the whole file) and mtime; pass the sha256 to write_file as ' +
+        'Returns file_content plus size, sha256 (of the whole file) and mtime; pass the sha256 to write_file as ' +
         'if_sha256 to avoid clobbering a concurrent edit.',
       inputSchema: { path: z.string().describe('Absolute path, e.g. /config/configuration.yaml'), ...fileArgs },
       annotations: { readOnlyHint: true },
